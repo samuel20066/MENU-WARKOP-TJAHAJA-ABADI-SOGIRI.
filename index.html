@@ -1,0 +1,61 @@
+<div id="qris-final-modal" class="fixed inset-0 bg-[#8B0000] hidden z-[70] flex flex-col items-center justify-center p-6 text-white text-center">
+    <div class="max-w-xs w-full bg-white p-6 rounded-[2.5rem] shadow-2xl">
+        <h3 class="text-[#8B0000] text-xl font-black mb-1">SCAN QRIS</h3>
+        <p class="text-gray-400 text-[10px] mb-4 uppercase tracking-widest font-bold">Warkop Tjahaja Abadi</p>
+        
+        <div class="bg-slate-100 p-2 rounded-2xl mb-4 border-2 border-gray-100">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=TjahajaAbadi_Meja05" id="qr-final-img" class="w-full rounded-xl shadow-inner" alt="QRIS">
+        </div>
+        
+        <div class="text-gray-900 mb-4">
+            <p class="text-xs font-bold text-gray-400">TOTAL BAYAR</p>
+            <p id="qris-final-price" class="text-2xl font-black text-[#8B0000]">Rp 0</p>
+        </div>
+    </div>
+    
+    <div class="mt-8 space-y-4 w-full max-w-xs">
+        <button onclick="orderSuccess()" class="w-full bg-yellow-400 text-[#8B0000] py-4 rounded-2xl font-black shadow-lg active:scale-95 transition-transform uppercase tracking-wider">
+            Saya Sudah Bayar
+        </button>
+        <button onclick="closeQrisFinal()" class="w-full bg-white/10 text-white py-2 font-bold text-sm">
+            Kembali
+        </button>
+    </div>
+</div>
+
+<script>
+    // FUNGSI UPDATE UNTUK LOGIKA PEMBAYARAN BARU
+
+    function processOrder() {
+        const method = document.querySelector('input[name="payment"]:checked').value;
+        const total = document.getElementById('total-price').innerText;
+
+        if (method === "QRIS") {
+            // Jika pilih QRIS, jangan langsung selesai, tapi buka modal QR
+            openQrisFinal(total);
+        } else {
+            // Jika pilih CASH, langsung proses
+            alert("Pesanan Diterima!\nSilakan lakukan pembayaran tunai sebesar " + total + " di kasir.");
+            location.reload();
+        }
+    }
+
+    function openQrisFinal(total) {
+        document.getElementById('payment-modal').classList.add('hidden'); // Tutup modal pilihan
+        document.getElementById('qris-final-modal').classList.remove('hidden'); // Buka modal QR
+        document.getElementById('qris-final-price').innerText = total;
+    }
+
+    function closeQrisFinal() {
+        document.getElementById('qris-final-modal').classList.add('hidden');
+        document.getElementById('payment-modal').classList.remove('hidden'); // Kembali ke pilihan
+    }
+
+    function orderSuccess() {
+        alert("Terima kasih! Pembayaran Anda sedang diverifikasi.\nHarap tunggu pesanan Anda di Meja 05.");
+        location.reload();
+    }
+
+    // Pastikan di modal payment lama, bagian qris-display yang saya buat tadi DIHAPUS 
+    // agar tidak double. Sisakan pilihan radio button saja.
+</script>
